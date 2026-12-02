@@ -29,6 +29,14 @@ Start with one writer. Add workers only for disjoint changes or independent expe
 
 The base above is an inspection snapshot, not a permanent working branch. Refresh the actual target branch, current issues, incumbent worker and applicable nested instructions before editing. Preserve unrelated changes and upstream/fork boundaries.
 
+## Upstream-first changes
+
+Before a nontrivial change, inspect the pinned dependency or upstream release and its known failures. Prefer a supported fix or reuse before custom code. For third-party additions, record the exact source and revision, license, required notices, and security findings.
+
+Start at the [dashboard entry](src/app/page.tsx) and trace the [HTTP client](src/lib/api.ts) and [price stream](src/lib/useWebSocketPrices.ts). The [scanner](src/app/scanner/page.tsx) seeds and updates mock prices locally; [Quick Trade](src/components/QuickTradeModal.tsx) simulates submission rather than placing an order.
+
+For a defect, reproduce the failure first and have an independent verifier run the focused regression on the exact candidate. Use synthetic market data and local HTTP or WebSocket fixtures as applicable. Test an unavailable backend separately from a successful empty response. Keep live market data and real orders out of these checks.
+
 ## Execution logic
 
 1. **Recover context.** Read the current issue, work order and last evidence-backed handoff. Keep useful work and the active worker. Record source commit, unresolved criteria and the next action; avoid repeating completed investigation.
